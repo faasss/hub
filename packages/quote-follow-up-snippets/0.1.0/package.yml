@@ -1,13 +1,35 @@
 matches:
   - trigger: ":qsend"
-    replace: "Hi [Name], thanks for the details on [Project]. My quote is [Amount], including [what is included]. I can start on [Date]. Reply here and I will send the next steps. Best, [Your name]"
+    form: |
+      Hi [[name]], here is the quote for [[project]]: [[amount]]. It covers [[scope]].
+      The quote is valid until [[valid_until]]. Reply here if anything needs adjusting and I will update it.
   - trigger: ":qd2"
-    replace: "Hi [Name], quick check-in on the quote for [Project]. Did it land okay, and is there anything you would like me to clarify or adjust? Best, [Your name]"
+    form: |
+      Hi [[name]], just checking the quote for [[project]] landed okay.
+      Happy to walk through any part of it, or trim the scope if the number is higher than you planned.
   - trigger: ":qd5"
-    replace: "Hi [Name], following up on [Project]. If timing or budget is the holdup, I can split the work into a smaller first phase. Want me to put that option together? Best, [Your name]"
+    form: |
+      Hi [[name]], following up on the [[project]] quote ([[amount]]).
+      If timing is the issue, I can hold a start slot for [[start_option]] — just say the word.
   - trigger: ":qd9"
-    replace: "Hi [Name], last note from me on [Project]. The quote stays open until [Date]. If priorities changed, no problem, just let me know and I will close the loop. Best, [Your name]"
+    form: |
+      Hi [[name]], last note from me on [[project]] so I do not clutter your inbox.
+      The quote stays open until [[valid_until]]. A simple yes, no, or later all help me plan.
   - trigger: ":qclose"
-    replace: "Hi [Name], closing the loop on [Project] for now. If it comes back up, reply to this thread and we can pick up from the same quote. Best, [Your name]"
+    form: |
+      Hi [[name]], closing the loop on [[project]] for now.
+      If it comes back up, send me the latest details and I will refresh the quote the same day.
   - trigger: ":qpay"
-    replace: "Hi [Name], friendly reminder that invoice [Number] for [Amount] was due on [Date]. Happy to resend it if helpful. Thanks, [Your name]"
+    form: |
+      Hi [[name]], a friendly note that invoice [[invoice]] for [[project]] ([[amount]]) was due on [[due_date]].
+      Could you confirm it is in your payment run? Happy to resend the paperwork if that helps.
+  - trigger: ":qscope"
+    form: |
+      Scope check for [[project]]:
+      Included: [[included]]
+      Not included: [[excluded]]
+      Anything outside the included list gets quoted before work starts, so there are no surprise bills.
+  - trigger: ":qdeposit"
+    form: |
+      Hi [[name]], to book the [[project]] slot I take a [[deposit]] deposit, with the balance of [[balance]] due on delivery.
+      Once the deposit lands I will confirm the start date in writing.
